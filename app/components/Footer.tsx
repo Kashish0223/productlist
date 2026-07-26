@@ -2,13 +2,13 @@ export default function Footer() {
     const currentYear = new Date().getFullYear();
 
     return (
-        <footer className="mt-24 bg-neutral-950 text-white">
+        <footer className="bg-neutral-950 text-white">
             <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 md:py-20 lg:px-8">
                 <div className="grid gap-12 border-b border-white/15 pb-14 md:grid-cols-[1.5fr_1fr_1fr]">
                     <div>
                         <a
                             href="/"
-                            className="text-3xl font-black tracking-[-0.06em]"
+                            className="text-3xl font-serif font-bold tracking-[0.15em] uppercase"
                         >
                             NOVA<span className="text-orange-500">.</span>
                         </a>

@@ -6,12 +6,14 @@ interface HeaderProps {
     searchQuery?: string;
     onSearchChange?: (value: string) => void;
     productCount?: number;
+    cartCount?: number;
 }
 
 export default function Header({
     searchQuery = '',
     onSearchChange = () => { },
     productCount = 0,
+    cartCount = 0,
 }: HeaderProps = {}) {
     const [menuOpen, setMenuOpen] = useState(false);
 
@@ -21,7 +23,7 @@ export default function Header({
                 <div className="flex h-16 items-center justify-between">
                     <a
                         href="/"
-                        className="text-xl font-black tracking-[-0.05em] text-neutral-950"
+                        className="text-2xl font-serif font-bold tracking-[0.15em] text-neutral-950 uppercase"
                     >
                         NOVA<span className="text-orange-600">.</span>
                     </a>
@@ -89,7 +91,7 @@ export default function Header({
                                 <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
                             </svg>
                             <span className="absolute -top-1 -right-1 flex h-4 w-4 items-center justify-center rounded-full bg-orange-600 text-[10px] font-bold text-white">
-                                0
+                                {cartCount}
                             </span>
                         </button>
 
@@ -165,7 +167,7 @@ export default function Header({
                                     <circle cx="19" cy="21" r="1" />
                                     <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
                                 </svg>
-                                Cart · 0
+                                Cart · {cartCount}
                             </button>
                         </div>
                     </nav>
