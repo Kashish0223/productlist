@@ -6,7 +6,7 @@ A modern, responsive e-commerce product catalog built with **Next.js 16**, **Typ
 
 ## 🌐 Live Demo
 
-- **Vercel Live URL**: [https://productlist-kashish.vercel.app](https://productlist-kappa-two.vercel.app/) *(Replace with your deployed Vercel link)*
+- **Vercel Live URL**: [https://productlist-kashish.vercel.app](https://productlist-kappa-two.vercel.app/) 
 
 ---
 

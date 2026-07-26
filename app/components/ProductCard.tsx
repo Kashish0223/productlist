@@ -6,22 +6,14 @@ import { Product } from '../types';
 
 interface ProductCardProps {
     product: Product;
-    onAddToCart: (product: Product) => void;
+    onAddToCart?: (product: Product) => void;
     viewMode?: 'grid' | 'list';
 }
 
 export default function ProductCard({
     product,
-    onAddToCart,
     viewMode = 'grid',
 }: ProductCardProps) {
-    const [added, setAdded] = useState(false);
-
-    const handleAddToCart = () => {
-        onAddToCart(product);
-        setAdded(true);
-        setTimeout(() => setAdded(false), 1500);
-    };
 
     if (viewMode === 'list') {
         return (
@@ -52,22 +44,6 @@ export default function ProductCard({
                         <span className="text-xl font-extrabold text-neutral-950">
                             ${product.price.toFixed(2)}
                         </span>
-
-                        <button
-                            type="button"
-                            onClick={handleAddToCart}
-                            className={`flex items-center gap-2 rounded-full px-5 py-2.5 text-sm font-medium transition-all duration-300 ${added
-                                ? 'bg-emerald-600 text-white scale-95'
-                                : 'bg-neutral-950 text-white hover:bg-neutral-800 active:scale-95'
-                                }`}
-                        >
-                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                <circle cx="8" cy="21" r="1" />
-                                <circle cx="19" cy="21" r="1" />
-                                <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
-                            </svg>
-                            {added ? 'Added!' : 'Add to Cart'}
-                        </button>
                     </div>
                 </div>
             </div>
@@ -88,7 +64,7 @@ export default function ProductCard({
                 </div>
 
                 {/* Title */}
-                <h3 className="mt-4 text-sm font-bold text-neutral-900 line-clamp-1 leading-tight">
+                <h3 className="mt-4 text-md font-bold text-black-600 line-clamp-1 leading-tight">
                     {product.title}
                 </h3>
 
@@ -102,23 +78,6 @@ export default function ProductCard({
                     ${product.price.toFixed(2)}
                 </div>
             </div>
-
-            {/* Add to Cart Button */}
-            <button
-                type="button"
-                onClick={handleAddToCart}
-                className={`mt-4 flex w-full items-center justify-center gap-2 rounded-full py-2.5 text-xs font-semibold transition-all duration-300 ${added
-                    ? 'bg-emerald-600 text-white scale-95'
-                    : 'bg-neutral-950 text-white hover:bg-neutral-800 active:scale-95'
-                    }`}
-            >
-                <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <circle cx="8" cy="21" r="1" />
-                    <circle cx="19" cy="21" r="1" />
-                    <path d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12" />
-                </svg>
-                {added ? 'Added to Cart' : 'Add to Cart'}
-            </button>
         </div>
     );
 }
