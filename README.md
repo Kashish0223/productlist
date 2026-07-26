@@ -1,36 +1,58 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# NOVA - Modern Product Listing & E-Commerce Store
 
-## Getting Started
+A responsive, high-performance E-Commerce product listing application built with **Next.js 16**, **TypeScript**, **Tailwind CSS**, and **Google Fonts**.
 
-First, run the development server:
+🌐 **Live Demo:** [https://productlist-amber.vercel.app](https://productlist-amber.vercel.app) *(Replace with your exact Vercel URL after deploying)*
 
+---
+
+## 🌟 Features
+
+- **Live Data Fetching**: Fetches real-time products from the [Fake Store API](https://fakestoreapi.com/products).
+- **Responsive Layout**: Custom card grid designed for mobile (1-col), tablet (2-col), and desktop (3 to 4-col).
+- **Multi-Criteria Filtering & Search**:
+  - Real-time title, category, and description search.
+  - Category filters (*Men's Clothing*, *Women's Clothing*, *Jewelery*, *Electronics*).
+  - Dynamic price range slider.
+  - Rating filters (4★ & up, 3★ & up, etc.).
+- **Sorting Options**: Sort by price (low-to-high, high-to-low), rating, or featured items.
+- **Grid & List Views**: Easily toggle between card grid and list layouts.
+- **Cart Management**: Dynamic header cart count badge and instant feedback when adding items.
+- **Aesthetic Typography**: Styled with Google Fonts (*Cormorant Garamond* for luxury headings and *Jost* for body text).
+
+---
+
+## 🚀 How to Run the Project Locally
+
+Follow these simple steps to run the application on your computer:
+
+### 1. Prerequisites
+Make sure you have [Node.js](https://nodejs.org/) installed (version 18 or higher recommended).
+
+### 2. Clone the Repository
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+git clone https://github.com/Kashish0223/productlist.git
+cd productlist
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+### 3. Install Dependencies
+```bash
+npm install
+```
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+### 4. Start the Development Server
+```bash
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+### 5. Open in Browser
+Open [http://localhost:3000](http://localhost:3000) in your web browser to view the app.
 
-## Learn More
+---
 
-To learn more about Next.js, take a look at the following resources:
+## 💡 What I Would Improve With More Time
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. **Full Checkout & Payment Gateway**: Integrate a shopping cart sidebar/modal and simulated Stripe payment checkout flow.
+2. **State & Wishlist Persistence**: Save cart items and favorite wishlist items to `localStorage` or a database so items persist on page reloads.
+3. **Product Detail View**: Create dynamic `/product/[id]` pages for detailed views, customer reviews, and related product recommendations.
+4. **Automated Testing**: Add unit and integration tests using **Jest** and **React Testing Library** / **Playwright** for grid filtering and cart actions.
